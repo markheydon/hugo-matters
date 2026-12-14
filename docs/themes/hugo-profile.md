@@ -97,7 +97,7 @@ Layout: `_default/gallery.html`
 | `description` | no | Emojified subtitle |
 | `layout` | **yes** for gallery | Must be `"gallery"` |
 | `galleryImages` | yes for images | List of `{ src: <url-or-path> }` |
-| `viewer` | no | Default true — enables Viewer.js |
+| `viewer` | no | Default true  -  enables Viewer.js |
 | `viewerOptions` | no | Passed into Viewer.js init (example uses YAML map-like syntax) |
 
 Body markdown is rendered above the image grid.
@@ -112,7 +112,7 @@ Home projects section also ranges `where .Site.RegularPages "Type" "projects"`.
 | `image` | card image |
 | `badges` | string list |
 | `links` | `{ icon, url }` list (Font Awesome class on `icon`) |
-| `showInHome` | bool, default `true` — hide from homepage grid if false |
+| `showInHome` | bool, default `true`  -  hide from homepage grid if false |
 | body | used as summary on home / list |
 
 List layout: `layouts/projects/list.html` (paginated).
@@ -185,7 +185,7 @@ Canonical English shapes from `exampleSite/hugo.yaml` `params:` and language ove
 | `enableSeparator` | |
 | `menus.disableAbout` … `disableContact` | Hide auto section links |
 
-### Hero (`params.hero`) — partial `sections/hero/index.html`
+### Hero (`params.hero`)  -  partial `sections/hero/index.html`
 
 | Field | Notes |
 |-------|--------|
@@ -198,7 +198,7 @@ Canonical English shapes from `exampleSite/hugo.yaml` `params:` and language ove
 | `socialLinks.fontAwesomeIcons[]` | `{ icon, url }` |
 | `socialLinks.customIcons[]` | `{ icon, url }` |
 
-### About (`params.about`) — `sections/about.html`
+### About (`params.about`)  -  `sections/about.html`
 
 | Field | Notes |
 |-------|--------|
@@ -210,7 +210,7 @@ Canonical English shapes from `exampleSite/hugo.yaml` `params:` and language ove
 | `skills.title` | |
 | `skills.items[]` | strings (markdownified) |
 
-### Experience (`params.experience`) — `sections/experience.html`
+### Experience (`params.experience`)  -  `sections/experience.html`
 
 | Field | Notes |
 |-------|--------|
@@ -237,13 +237,13 @@ Canonical English shapes from `exampleSite/hugo.yaml` `params:` and language ove
 | `featuredItems.fontAwesomeIcons[]` | `{ icon, url, tooltip? }` |
 | `featuredItems.customIcons[]` | `{ icon, url, tooltip? }` |
 
-### Education (`params.education`) — `sections/education.html`
+### Education (`params.education`)  -  `sections/education.html`
 
 | Field | Notes |
 |-------|--------|
 | `enable` | |
 | `title` | optional |
-| `index` | bool — show numbered index column |
+| `index` | bool  -  show numbered index column |
 | `items[]` | |
 
 **Education item:**
@@ -260,7 +260,7 @@ Canonical English shapes from `exampleSite/hugo.yaml` `params:` and language ove
 | `featuredLink.name` | button label (default `"Featured"`) |
 | `featuredLink.url` | |
 
-### Projects (`params.projects`) — `sections/projects.html`
+### Projects (`params.projects`)  -  `sections/projects.html`
 
 Config-driven cards **plus** optional `type: projects` pages.
 
@@ -275,7 +275,7 @@ Config-driven cards **plus** optional `type: projects` pages.
 | `links[]` | `{ icon, url }` |
 | `featured.name` / `featured.link` | CTA button |
 
-### Achievements (`params.achievements`) — `sections/achievements.html`
+### Achievements (`params.achievements`)  -  `sections/achievements.html`
 
 | Field | Notes |
 |-------|--------|
@@ -289,10 +289,10 @@ Config-driven cards **plus** optional `type: projects` pages.
 |-------|--------|
 | `title` | |
 | `content` | plain text (not markdownified) |
-| `url` | optional — wraps card in `<a>` |
+| `url` | optional  -  wraps card in `<a>` |
 | `image` | optional |
 
-### Contact (`params.contact`) — `sections/contact.html`
+### Contact (`params.contact`)  -  `sections/contact.html`
 
 | Field | Notes |
 |-------|--------|
@@ -369,7 +369,7 @@ Bootstrap 5, Font Awesome 6, theme CSS/JS, Viewer.js (`static/viewer/`), default
 
 ### i18n
 
-`i18n/en.toml`, `es.toml`, `fr.toml` — nav labels, section titles, contact placeholders, common terms.
+`i18n/en.toml`, `es.toml`, `fr.toml`  -  nav labels, section titles, contact placeholders, common terms.
 
 ---
 
@@ -377,11 +377,11 @@ Bootstrap 5, Font Awesome 6, theme CSS/JS, Viewer.js (`static/viewer/`), default
 
 What the CMS / theme pack will eventually need:
 
-1. **Site-config editing for nested `params` trees** — experience/education/projects/achievements are nested lists of objects, not flat front matter. The current pack only exposes a few hero fields; full Profile support means structured editors for the shapes above.
-2. **Content types beyond post/page** — gallery (`layout` + `galleryImages`), optional projects type, about layout pages, and blog fields already partially modeled (`mathjax`, `toc`, tags, image).
-3. **Path convention** — use `content/blogs` to match upstream (update pack `postsDirectory` when ready).
-4. **Multilingual** — optional later; language-specific section copy lives under `languages.<code>.params`.
-5. **Unsafe Goldmark** — Profile example enables it so markdown in params renders; document this for preview/build of Profile sites.
+1. **Site-config editing for nested `params` trees**  -  experience/education/projects/achievements are nested lists of objects, not flat front matter. The current pack only exposes a few hero fields; full Profile support means structured editors for the shapes above.
+2. **Content types beyond post/page**  -  gallery (`layout` + `galleryImages`), optional projects type, about layout pages, and blog fields already partially modeled (`mathjax`, `toc`, tags, image).
+3. **Path convention**  -  use `content/blogs` to match upstream (update pack `postsDirectory` when ready).
+4. **Multilingual**  -  optional later; language-specific section copy lives under `languages.<code>.params`.
+5. **Unsafe Goldmark**  -  Profile example enables it so markdown in params renders; document this for preview/build of Profile sites.
 
 Related code today:
 
@@ -402,7 +402,7 @@ Related code today:
 
 ### Planned test site (not created yet)
 
-A future GitHub repo named **`hugo-matters-test`** will be a dummy Hugo site using the Hugo Profile theme. It will be populated by **mapping Turpinverse generic demo data** into Profile shapes — not by treating Profile params/front matter as Turpinverse’s source of truth.
+A future GitHub repo named **`hugo-matters-test`** will be a dummy Hugo site using the Hugo Profile theme. It will be populated by **mapping Turpinverse generic demo data** into Profile shapes  -  not by treating Profile params/front matter as Turpinverse’s source of truth.
 
 Do **not** create `hugo-matters-test` until the generic domain data exists (optional thin Profile export adapters may land in Turpinverse or in the test-site assembly step).
 
@@ -415,8 +415,8 @@ Source: [markheydon/turpinverse](https://github.com/markheydon/turpinverse) (liv
 | Personas (25) | Present | CRM + docs: name, title, bio, email, orgs, years, status |
 | Organisations (10) | Present | Trading/legal names, industry, members, website |
 | Timeline events (12) | Present | Dates, titles, persona links |
-| Deals / cases | Present | CRM CSV export — not portfolio/career sections |
-| Hugo site | PaperMod docs site | `site/` generates personas/orgs/timeline markdown — separate from Profile mapping |
+| Deals / cases | Present | CRM CSV export  -  not portfolio/career sections |
+| Hugo site | PaperMod docs site | `site/` generates personas/orgs/timeline markdown  -  separate from Profile mapping |
 | Experience / education / achievements / projects (portfolio) | **Missing** | Generic career/portfolio entities needed; Profile homepage params are a later mapping target |
 | Blog posts / gallery | **Missing** | Generic content types needed; Profile `content/blogs` / `layout: gallery` are consumer formats |
 | Hero / about / contact / skills / social / chrome | **Missing** | Generic profile chrome needed; Profile `params.*` is an optional export/mapping layer |
@@ -425,7 +425,7 @@ Turpinverse should grow **made-up but on-brand** domain data (experiences, educa
 
 ### Gap → issue tracking
 
-Work items live on `markheydon/turpinverse` as [#18](https://github.com/markheydon/turpinverse/issues/18) (parent) and children [#19](https://github.com/markheydon/turpinverse/issues/19)–[#22](https://github.com/markheydon/turpinverse/issues/22): generic profile / career / content demo data, with Hugo Matters / Profile as a use-case consumer. This doc stays the Profile field inventory those mappings should satisfy — not the Turpinverse schema.
+Work items live on `markheydon/turpinverse` as [#18](https://github.com/markheydon/turpinverse/issues/18) (parent) and children [#19](https://github.com/markheydon/turpinverse/issues/19)–[#22](https://github.com/markheydon/turpinverse/issues/22): generic profile / career / content demo data, with Hugo Matters / Profile as a use-case consumer. This doc stays the Profile field inventory those mappings should satisfy  -  not the Turpinverse schema.
 
 ---
 

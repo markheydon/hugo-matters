@@ -522,7 +522,7 @@ public sealed class GitHubAppClient : IGitHubRepository
         }
         catch (ForbiddenException ex)
         {
-            // Missing App permission (e.g. Pull requests: write) — not the same as a revoked installation.
+            // Missing App permission (e.g. Pull requests: write)  -  not the same as a revoked installation.
             _logger.LogWarning(
                 ex,
                 "GitHub App is forbidden from performing an operation for installation {InstallationId}: {Message}",

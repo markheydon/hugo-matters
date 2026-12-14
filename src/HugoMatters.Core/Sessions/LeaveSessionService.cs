@@ -56,7 +56,7 @@ public sealed class LeaveSessionService
             return new LeaveSessionResult
             {
                 Outcome = LeaveSessionOutcome.ConfirmationRequired,
-                Message = "Unsaved local edits will be lost from this device. Confirm leave to continue — the pull request stays open on GitHub.",
+                Message = "Unsaved local edits will be lost from this device. Confirm leave to continue  -  the pull request stays open on GitHub.",
             };
         }
 

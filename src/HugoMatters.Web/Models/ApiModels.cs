@@ -301,7 +301,7 @@ public sealed class FieldDefinitionDto
     [JsonPropertyName("editorWidget")]
     public string? EditorWidget { get; init; }
 
-    /// <summary><c>hugo</c> or <c>theme</c> — site config field origin.</summary>
+    /// <summary><c>hugo</c> or <c>theme</c>  -  site config field origin.</summary>
     [JsonPropertyName("scope")]
     public string? Scope { get; init; }
 

@@ -1,52 +1,45 @@
 {
   "name": "Hugo Matters Dev Container",
-  "image": "mcr.microsoft.com/devcontainers/dotnet:dev-10.0-noble",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:10.0",
   "features": {
-    "ghcr.io/microsoft/aspire-devcontainer-feature/aspire:3": {},
-    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/markheydon/devcontainer-features/aspire-cli:1": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {},
     "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
-    "ghcr.io/devcontainers/features/python:1": {
-      "version": "os-provided"
-    },
-    "ghcr.io/devcontainers/features/node:2": {
-      "version": "lts"
-    },
-    "ghcr.io/devcontainers-extra/features/uv:1": {},
-    "ghcr.io/devcontainers/features/powershell:2": {},
-    "ghcr.io/stu-bell/devcontainer-features/cursor-cli:0": {}
+    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/markheydon/devcontainer-features/spec-kit:1": {},
+    "ghcr.io/markheydon/devcontainer-features/dev-agent-tools:1": {},
+    "ghcr.io/markheydon/devcontainer-features/solo-dev-vault:1": {},
+    "ghcr.io/markheydon/devcontainer-features/cursor-cli:1": {}
   },
+  "mounts": [
+    {
+      "type": "volume",
+      "source": "x509stores",
+      "target": "/home/vscode/.dotnet/corefx/cryptography/x509stores"
+    }
+  ],
   "hostRequirements": {
-    "cpus": 2,
-    "memory": "4gb",
+    "cpus": 4,
+    "memory": "8gb",
     "storage": "32gb"
   },
-  "containerEnv": {
-    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
-    "DOTNET_NOLOGO": "1",
-    "NUGET_XMLDOC_MODE": "skip",
-    "SSL_CERT_DIR": "/home/vscode/.aspnet/dev-certs/trust:/usr/lib/ssl/certs:/etc/ssl/certs"
+  "onCreateCommand": "bash .devcontainer/setup-dotnet-dev-cert.sh && sudo apt-get update && sudo apt-get install -y libnss3-tools",
+  "postStartCommand": "aspire certs trust --non-interactive",
+  "remoteEnv": {
+    "SSL_CERT_DIR": "/usr/lib/ssl/certs:/home/vscode/.aspnet/dev-certs/trust",
+    "CURSOR_API_KEY": "${localEnv:CURSOR_API_KEY}",
+    "GH_TOKEN": "${localEnv:GH_TOKEN}",
+    "GH_HOST": "github.com"
   },
-  "postCreateCommand": "bash .devcontainer/map-github-app-secrets.sh && bash .devcontainer/setup-spec-kit.sh && dotnet --info && dotnet restore HugoMatters.slnx",
-  "postStartCommand": "bash .devcontainer/setup-dev-certs.sh",
   "customizations": {
     "vscode": {
       "settings": {
         "dotnet.defaultSolution": "HugoMatters.slnx",
-        "dotnet.testExplorer.enable": true,
         "terminal.integrated.defaultProfile.linux": "bash"
       },
       "extensions": [
-        "ms-dotnettools.csdevkit",
-        "ms-dotnettools.csharp",
-        "ms-dotnettools.vscode-dotnet-runtime",
-        "ms-dotnettools.dotnet-test-explorer",
-        "ms-vscode.vscode-test-explorer",
-        "github.vscode-pull-request-github",
-        "github.vscode-github-actions",
-        "editorconfig.editorconfig",
         "microsoft-aspire.aspire-vscode",
-        "streetsidesoftware.code-spell-checker"
+        "ms-dotnettools.csdevkit"
       ]
     }
   }

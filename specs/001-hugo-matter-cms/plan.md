@@ -66,10 +66,10 @@ Technical approach: extend the existing .NET 10 Aspire solution (Blazor Server W
 
 | Principle | Gate | Status |
 |-----------|------|--------|
-| **I. Security by Default** | Least-privilege GitHub App permissions; secrets via user-secrets/env only; path/content validation; preview confined to workspace; safe failure on auth/merge errors | PASS — see research (GitHub App scopes, preview isolation) |
+| **I. Security by Default** | Least-privilege GitHub App permissions; secrets via user-secrets/env only; path/content validation; preview confined to workspace; safe failure on auth/merge errors | PASS  -  see research (GitHub App scopes, preview isolation) |
 | **II. Git Is Source of Truth** | Session = branch + PR; save = commit(s); publish = merge to default branch; discard = close + delete branch; no parallel content store | PASS |
 | **III. Theme Knowledge in Product** | Versioned Hugo Profile pack in-repo; isolatable pack interface; owner repos stay ordinary Hugo trees | PASS |
-| **IV. Local-First Operation** | Aspire local orchestration; Hugo preview via Docker/Podman; domain/API not coupled to containers as the only future preview model | PASS — preview behind an abstraction |
+| **IV. Local-First Operation** | Aspire local orchestration; Hugo preview via Docker/Podman; domain/API not coupled to containers as the only future preview model | PASS  -  preview behind an abstraction |
 | **V. Content-First Scope** | Posts/pages + minimal Profile config; no menus/media/data-file CMS in v1 | PASS |
 | **VI. Simple Session Model** | Enforce single active session per connected site | PASS |
 | **VII. Faithful Preview & Durable Integrations** | Approximate in-editor preview; real Hugo site preview; GitHub App over PAT-primary; round-trip fidelity for frontmatter/body | PASS |
@@ -92,7 +92,7 @@ specs/001-hugo-matter-cms/
 │   ├── api-openapi.yaml
 │   ├── theme-pack-schema.json
 │   └── github-app-setup.md
-└── tasks.md             # Phase 2 (/speckit-tasks — not created here)
+└── tasks.md             # Phase 2 (/speckit-tasks  -  not created here)
 ```
 
 ### Source Code (repository root)
@@ -128,4 +128,4 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+| - |  -  | - |

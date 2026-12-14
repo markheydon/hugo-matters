@@ -44,7 +44,7 @@ Association between the local app and one GitHub repository.
 - References one theme pack application
 
 **Validation**:
-- Exactly one connected site in v1 (creating a second replaces or is refused — product assumes one site)
+- Exactly one connected site in v1 (creating a second replaces or is refused  -  product assumes one site)
 - Private and public repos use the same connection model
 - On revoked installation: status → `AccessLost`; operations fail safely
 
@@ -152,7 +152,7 @@ Versioned product-owned definition (shipped in app, not owner repo).
 
 ### SiteConfigurationEdit
 
-Minimal Profile-related configuration values edited in-session and saved as file changes on the session branch (e.g. subsets of `hugo.toml` / params — exact keys defined by Profile pack).
+Minimal Profile-related configuration values edited in-session and saved as file changes on the session branch (e.g. subsets of `hugo.toml` / params  -  exact keys defined by Profile pack).
 
 | Field | Type | Notes |
 |-------|------|-------|
@@ -165,7 +165,7 @@ Minimal Profile-related configuration values edited in-session and saved as file
 
 ### InEditorPreview
 
-Ephemeral view model — not persisted.
+Ephemeral view model  -  not persisted.
 
 | Field | Type | Notes |
 |-------|------|-------|
@@ -200,9 +200,9 @@ Orchestrated real Hugo preview of **saved** session content.
 
 Command-style records (audit optional).
 
-**PublishAction** outcomes: `Succeeded` (merged, branch deleted, session Ended), `BlockedNoChanges`, `BlockedUnsavedEdits`, `FailedMerge` (protection/conflict/auth — session remains Active).
+**PublishAction** outcomes: `Succeeded` (merged, branch deleted, session Ended), `BlockedNoChanges`, `BlockedUnsavedEdits`, `FailedMerge` (protection/conflict/auth  -  session remains Active).
 
-**DiscardAction** outcomes: `Succeeded` (PR closed, branch deleted), `Cancelled` (user declined dirty confirmation), `Failed` (API error — session may remain).
+**DiscardAction** outcomes: `Succeeded` (PR closed, branch deleted), `Cancelled` (user declined dirty confirmation), `Failed` (API error  -  session may remain).
 
 ---
 
@@ -210,10 +210,10 @@ Command-style records (audit optional).
 
 Tables/collections (SQLite suggested):
 
-1. `sites` — ConnectedSite rows  
-2. `sessions` — EditingSession rows (unique filtered index: one Active per SiteId)  
-3. `previews` — optional SitePreview metadata  
-4. `secrets` — **not stored in SQLite** if avoidable; use OS secret store / user-secrets / env for App private key and client secret. At most store non-secret installation id + repo ids.
+1. `sites`  -  ConnectedSite rows  
+2. `sessions`  -  EditingSession rows (unique filtered index: one Active per SiteId)  
+3. `previews`  -  optional SitePreview metadata  
+4. `secrets`  -  **not stored in SQLite** if avoidable; use OS secret store / user-secrets / env for App private key and client secret. At most store non-secret installation id + repo ids.
 
 ---
 

@@ -10,7 +10,7 @@ This is an explicit plan/setup contract for day-one GitHub App credentials. PATs
 1. GitHub → **Settings** → **Developer settings** → **GitHub Apps** → **New GitHub App**.
 2. Suggested name: `Hugo Matters (local)` (or personal variant).
 3. **Homepage URL**: local Web URL once known (Aspire dashboard / localhost).
-4. **Callback URL**: Web OAuth callback — `https://localhost:<web-port>/auth/callback` (must match `GitHubAuth:HostedSignInCallbackBaseUri` + default callback path).
+4. **Callback URL**: Web OAuth callback  -  `https://localhost:<web-port>/auth/callback` (must match `GitHubAuth:HostedSignInCallbackBaseUri` + default callback path).
 5. **Webhook**: disable for v1 local loop, or leave inactive (user-driven refresh is enough).
 6. **User identification**: enable (email optional).
 7. **Permissions** (Repository):
@@ -42,6 +42,22 @@ aspire secret set Parameters:github-app-callback-base-uri "https://localhost:717
 - List configured keys (values hidden): `aspire secret list`
 
 Parameters appear in the **Aspire dashboard** under **Parameters**; secret parameters are masked.
+
+### Dev container: Solo Dev Vault
+
+The Dev Container installs the Solo Dev Vault CLI (`sv`). Committed
+[`solo-vault.json`](../../../solo-vault.json) maps Aspire parameter environment
+names to secrets in Azure Key Vault (`kv-hugomatters-dev`). After `az login` and
+vault access are configured, run the AppHost from the repository root so secrets
+load into the child process only:
+
+```bash
+sv run aspire run --project src/HugoMatters.AppHost
+```
+
+Equivalent: `sv run dotnet run --project src/HugoMatters.AppHost`. Secret names
+in Key Vault must match the values in `solo-vault.json` (for example
+`github-app-id`, `github-app-client-secret`).
 
 ### Alternative: per-service dotnet user-secrets
 

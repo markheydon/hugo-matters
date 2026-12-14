@@ -1,49 +1,44 @@
 {
   "features": {
-    "ghcr.io/devcontainers-extra/features/uv:1": {
-      "version": "1.0.2",
-      "resolved": "ghcr.io/devcontainers-extra/features/uv@sha256:1ac5b9f17a9e9e745933d0ac2ecf758e06ed3da4423cd22c94cce4d482fd2dd8",
-      "integrity": "sha256:1ac5b9f17a9e9e745933d0ac2ecf758e06ed3da4423cd22c94cce4d482fd2dd8"
-    },
     "ghcr.io/devcontainers/features/azure-cli:1": {
       "version": "1.3.0",
       "resolved": "ghcr.io/devcontainers/features/azure-cli@sha256:d98f1066c077be0fa9d115b718f458bd803e415181b4a96f82a6f5d9f77241ac",
       "integrity": "sha256:d98f1066c077be0fa9d115b718f458bd803e415181b4a96f82a6f5d9f77241ac"
     },
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
-      "version": "1.10.3",
-      "resolved": "ghcr.io/devcontainers/features/docker-outside-of-docker@sha256:b499ed838d362615b0681c2eca96525b009ecdbc1f2679351930b10fd3894bcd",
-      "integrity": "sha256:b499ed838d362615b0681c2eca96525b009ecdbc1f2679351930b10fd3894bcd"
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "version": "4.1.4",
+      "resolved": "ghcr.io/devcontainers/features/docker-in-docker@sha256:c3202a8024b7ccf5248b65c5574b5217149c77a1bec458e463ddb832a55362eb",
+      "integrity": "sha256:c3202a8024b7ccf5248b65c5574b5217149c77a1bec458e463ddb832a55362eb"
     },
     "ghcr.io/devcontainers/features/github-cli:1": {
       "version": "1.1.3",
       "resolved": "ghcr.io/devcontainers/features/github-cli@sha256:bd7ab48a832228f633239277552c30b353867fef2e5b037e064b4e64f0b843f2",
       "integrity": "sha256:bd7ab48a832228f633239277552c30b353867fef2e5b037e064b4e64f0b843f2"
     },
-    "ghcr.io/devcontainers/features/node:2": {
-      "version": "2.1.2",
-      "resolved": "ghcr.io/devcontainers/features/node@sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17",
-      "integrity": "sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17"
+    "ghcr.io/markheydon/devcontainer-features/aspire-cli:1": {
+      "version": "1.0.3",
+      "resolved": "ghcr.io/markheydon/devcontainer-features/aspire-cli@sha256:e93612871b07cba049df1dd504f1e2c9debd2e94f8e0cc11689c9b9e75999311",
+      "integrity": "sha256:e93612871b07cba049df1dd504f1e2c9debd2e94f8e0cc11689c9b9e75999311"
     },
-    "ghcr.io/devcontainers/features/powershell:2": {
-      "version": "2.0.4",
-      "resolved": "ghcr.io/devcontainers/features/powershell@sha256:34cd20ddd57ab8cc11cba8af7cc21314fbb28855d4dca50168f9a9bae2de51a7",
-      "integrity": "sha256:34cd20ddd57ab8cc11cba8af7cc21314fbb28855d4dca50168f9a9bae2de51a7"
+    "ghcr.io/markheydon/devcontainer-features/cursor-cli:1": {
+      "version": "1.0.0",
+      "resolved": "ghcr.io/markheydon/devcontainer-features/cursor-cli@sha256:df1c6cb68966952aa7dbc501f7625788fae202b163ab6f1607856526b19e2c62",
+      "integrity": "sha256:df1c6cb68966952aa7dbc501f7625788fae202b163ab6f1607856526b19e2c62"
     },
-    "ghcr.io/devcontainers/features/python:1": {
-      "version": "1.8.1",
-      "resolved": "ghcr.io/devcontainers/features/python@sha256:7b35df4ff12f378effab187341b1b1b2373de6dd6d027d87aa77dd246c62b517",
-      "integrity": "sha256:7b35df4ff12f378effab187341b1b1b2373de6dd6d027d87aa77dd246c62b517"
+    "ghcr.io/markheydon/devcontainer-features/dev-agent-tools:1": {
+      "version": "1.1.0",
+      "resolved": "ghcr.io/markheydon/devcontainer-features/dev-agent-tools@sha256:13cc35114ffce44250896ef60baed7c70bc7ce18c7365105d5f70b5f76500042",
+      "integrity": "sha256:13cc35114ffce44250896ef60baed7c70bc7ce18c7365105d5f70b5f76500042"
     },
-    "ghcr.io/microsoft/aspire-devcontainer-feature/aspire:3": {
-      "version": "3.1.0",
-      "resolved": "ghcr.io/microsoft/aspire-devcontainer-feature/aspire@sha256:37d8d2210dde60108de6cd03a61c6ec6fff0b5b1a5162dfe060084e8d5d5d457",
-      "integrity": "sha256:37d8d2210dde60108de6cd03a61c6ec6fff0b5b1a5162dfe060084e8d5d5d457"
+    "ghcr.io/markheydon/devcontainer-features/solo-dev-vault:1": {
+      "version": "1.0.1",
+      "resolved": "ghcr.io/markheydon/devcontainer-features/solo-dev-vault@sha256:cc5c6b57500aa506771ebce1921488a90349a767ec406fbbc2da080f1fe83f64",
+      "integrity": "sha256:cc5c6b57500aa506771ebce1921488a90349a767ec406fbbc2da080f1fe83f64"
     },
-    "ghcr.io/stu-bell/devcontainer-features/cursor-cli:0": {
-      "version": "0.1.0",
-      "resolved": "ghcr.io/stu-bell/devcontainer-features/cursor-cli@sha256:d524f4a32d6aaac920c5673968deeba1b2344b7dda28079cc5117cb470b09d84",
-      "integrity": "sha256:d524f4a32d6aaac920c5673968deeba1b2344b7dda28079cc5117cb470b09d84"
+    "ghcr.io/markheydon/devcontainer-features/spec-kit:1": {
+      "version": "1.0.8",
+      "resolved": "ghcr.io/markheydon/devcontainer-features/spec-kit@sha256:bdfed96da71c2336dddf4cfbee5baddd4b8d3c64fdee62166fa67aaf1c79bbe1",
+      "integrity": "sha256:bdfed96da71c2336dddf4cfbee5baddd4b8d3c64fdee62166fa67aaf1c79bbe1"
     }
   }
 }

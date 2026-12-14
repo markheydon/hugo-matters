@@ -16,3 +16,18 @@ alwaysApply: false
   supports it.
 - Add or update tests for changed behaviour, following nearby test patterns.
 - Run the relevant checks from `.github/workflows/ci.yml`.
+- Do not log secrets, API keys, or tokens.
+
+## Skills
+
+Read `AGENTS.md` for precedence when a plugin skill overlaps repository guidance.
+
+| When | Skill |
+| --- | --- |
+| Non-trivial implementation, refactors, build changes | `implementation-guardrails` |
+| Behaviour-preserving refactor | `csharp-refactoring` (plugin); public API → `dotnet-breaking-changes` |
+| Build failures, targets, binlogs | `msbuild` (plugin) |
+| Package or API evidence | `dotnet-inspect` |
+| Pre-merge branch review | `code-review` |
+
+**Scoped rules:** AppHost → [apphost.mdc](apphost.mdc). Tests → [testing.mdc](testing.mdc).

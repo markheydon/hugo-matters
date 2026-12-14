@@ -38,7 +38,7 @@ namespace HugoMatters.Core.Ports;
 /// <item>
 /// <description>
 /// Core services consume packs only through this interface and
-/// <see cref="ThemePackDefinition"/> — no Profile-specific logic in Core.
+/// <see cref="ThemePackDefinition"/>  -  no Profile-specific logic in Core.
 /// </description>
 /// </item>
 /// </list>

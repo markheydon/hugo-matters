@@ -224,7 +224,7 @@ public sealed class HugoContentDocument
             }
             catch (JsonException)
             {
-                // Not JSON — keep as a plain scalar.
+                // Not JSON  -  keep as a plain scalar.
             }
         }
 
