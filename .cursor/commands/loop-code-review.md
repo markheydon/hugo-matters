@@ -1,19 +1,32 @@
 # Looped code review
 
-Use this workflow when asked to review and resolve actionable findings in the
-current change set.
+## Your job
 
-1. **Review** — Follow
-   [the code-review skill](../../.agents/skills/code-review/SKILL.md) and
-   review the diff appropriate to the user's scope. Keep the review read-only.
-2. **Fix** — Address actionable findings that are in scope. Use minimal
-   changes and do not silently expand the requested work.
-3. **Verify** — Run the relevant checks from
-   [the CI workflow](../../.github/workflows/ci.yml), including restore,
-   formatting, build, and tests when applicable. Fix failures caused by the
-   changes before another review cycle.
-4. **Repeat** — Review the updated diff. Stop when no actionable findings
-   remain or after six complete cycles; report any unresolved findings and
-   explain why they remain.
+Repeat this cycle until the review is clear of actionable findings:
 
-Do not commit, push, or merge unless the user explicitly asks.
+1. **Review** - In a **new subagent** (Task), read and follow [.agents/skills/code-review/SKILL.md](../../.agents/skills/code-review/SKILL.md). Use the default diff (merge-base with the repository default branch, including committed, staged, and unstaged work) unless the user scoped the run differently. The subagent must return findings only; it must not implement fixes.
+2. **Fix** - In this session, implement every finding you agree with using minimal, convention-matching diffs. Skip nits you would not block merge on; note them briefly if useful.
+3. **Verify** - From the repo root, run per [AGENTS.md](../../AGENTS.md):
+
+   ```bash
+   bash scripts/verify-no-em-dash.sh
+   dotnet format HugoMatters.slnx --verify-no-changes
+   dotnet build HugoMatters.slnx -c Release -warnaserror
+   dotnet test HugoMatters.slnx -c Release --no-build
+   ```
+
+   Fix any failures before the next loop.
+4. **Commit** - When a loop produced code changes, create a commit with a message that reflects the review fixes (invoking this command counts as explicit permission to commit).
+
+Start the next loop only after steps 2–4 are done (or step 1 returned no significant issues).
+
+Do **not** substitute Bugbot (`/review-bugbot`) or security (`/review-security`) subagent reviews for this loop unless the user asks; the code-review skill describes when to use those instead.
+
+## Stop condition
+
+- **All clear** - The code-review skill reports no significant issues (explicit all-clear). Then: if there is an open PR for this branch, push and work it until merge-ready (CI green, conflicts resolved, review feedback addressed) per [plan/PULL_REQUEST_POLICY.md](../../plan/PULL_REQUEST_POLICY.md).
+- **Cap** - After **6** complete review cycles, stop. Summarise remaining findings, what you fixed, and whether continuing the loop is worthwhile or accepting the current state is reasonable.
+
+## Isolation
+
+Run **each review cycle in its own subagent** so review context does not accumulate across loops. Implementation, build/test, and commits stay in the parent session so fixes are applied once and verified consistently.

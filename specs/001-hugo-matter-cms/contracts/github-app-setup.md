@@ -43,6 +43,22 @@ aspire secret set Parameters:github-app-callback-base-uri "https://localhost:717
 
 Parameters appear in the **Aspire dashboard** under **Parameters**; secret parameters are masked.
 
+### Dev container: Solo Dev Vault
+
+The Dev Container installs the Solo Dev Vault CLI (`sv`). Committed
+[`solo-vault.json`](../../../solo-vault.json) maps Aspire parameter environment
+names to secrets in Azure Key Vault (`kv-hugomatters-dev`). After `az login` and
+vault access are configured, run the AppHost from the repository root so secrets
+load into the child process only:
+
+```bash
+sv run aspire run --project src/HugoMatters.AppHost
+```
+
+Equivalent: `sv run dotnet run --project src/HugoMatters.AppHost`. Secret names
+in Key Vault must match the values in `solo-vault.json` (for example
+`github-app-id`, `github-app-client-secret`).
+
 ### Alternative: per-service dotnet user-secrets
 
 **Web** (OAuth sign-in):
