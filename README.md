@@ -1,6 +1,6 @@
 # Hugo Matters
 
-> **Early idea — proceed with caution**
+> **Early idea  -  proceed with caution**
 >
 > Hugo Matters is an experiment in progress. There is no stable release, no guarantee it will ever ship, and the direction may change or be abandoned entirely. Treat everything here as design notes and exploratory code, not a product you can depend on.
 
@@ -19,4 +19,4 @@ Hugo Matters is a local-first CMS for solo Hugo site owners. It connects to your
 
 ## Licence
 
-This project is licensed under the MIT License — see [`LICENSE`](LICENSE).
+This project is licensed under the MIT License  -  see [`LICENSE`](LICENSE).

@@ -84,7 +84,7 @@ public sealed class FieldDocument
     [JsonPropertyName("sourceKeys")]
     public List<string>? SourceKeys { get; set; }
 
-    /// <summary><c>hugo</c> or <c>theme</c> — used to group fields in the site config editor.</summary>
+    /// <summary><c>hugo</c> or <c>theme</c>  -  used to group fields in the site config editor.</summary>
     [JsonPropertyName("scope")]
     public string? Scope { get; set; }
 

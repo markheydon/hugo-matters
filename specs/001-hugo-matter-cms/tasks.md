@@ -76,7 +76,7 @@ description: "Task list for Hugo Matters CMS feature implementation"
 - [x] T026 [P] Add unit tests for frontmatter round-trip fidelity in tests/HugoMatters.Core.Tests/Content/HugoContentDocumentTests.cs
 - [x] T027 [P] Add unit tests for ContentPathValidator in tests/HugoMatters.Core.Tests/Security/ContentPathValidatorTests.cs
 
-**Checkpoint**: Foundation ready — user story implementation can now begin in parallel
+**Checkpoint**: Foundation ready  -  user story implementation can now begin in parallel
 
 ---
 
@@ -104,7 +104,7 @@ description: "Task list for Hugo Matters CMS feature implementation"
 - [x] T034d [US1] Split Aspire parameters (OAuth on Web, App JWT on ApiService) in src/HugoMatters.AppHost/AppHost.cs
 - [x] T034e [P] [US1] Add Web auth gateway tests and update connection API / E2E smoke tests
 
-**Checkpoint**: User Story 1 fully functional — owner signs in with GitHub, connects, and disconnects a site
+**Checkpoint**: User Story 1 fully functional  -  owner signs in with GitHub, connects, and disconnects a site
 
 ---
 
@@ -124,7 +124,7 @@ description: "Task list for Hugo Matters CMS feature implementation"
 - [x] T040 [P] [US2] Add unit tests for single-session enforcement in tests/HugoMatters.Core.Tests/Sessions/SessionServiceTests.cs
 - [x] T041 [P] [US2] Add API tests for session start conflict (409) in tests/HugoMatters.ApiService.Tests/Session/SessionEndpointsTests.cs
 
-**Checkpoint**: User Story 2 fully functional — one session per site with branch + PR
+**Checkpoint**: User Story 2 fully functional  -  one session per site with branch + PR
 
 ---
 
@@ -147,7 +147,7 @@ description: "Task list for Hugo Matters CMS feature implementation"
 - [x] T050 [P] [US3] Add unit tests for Profile pack field application in tests/HugoMatters.Core.Tests/ThemePacks/HugoProfileThemePackTests.cs
 - [x] T051 [P] [US3] Add unit tests for unknown frontmatter preservation in tests/HugoMatters.Core.Tests/Content/ContentBufferServiceTests.cs
 
-**Checkpoint**: User Story 3 fully functional — theme-aware CRUD in session buffer
+**Checkpoint**: User Story 3 fully functional  -  theme-aware CRUD in session buffer
 
 ---
 
@@ -166,7 +166,7 @@ description: "Task list for Hugo Matters CMS feature implementation"
 - [x] T056 [P] [US4] Add unit tests for save commit flow with mocked GitHub port in tests/HugoMatters.Core.Tests/Sessions/SaveServiceTests.cs
 - [x] T057 [P] [US4] Add API tests for save success and auth failure paths in tests/HugoMatters.ApiService.Tests/Session/SaveEndpointTests.cs
 
-**Checkpoint**: User Story 4 fully functional — durable save to session PR (core MVP loop complete)
+**Checkpoint**: User Story 4 fully functional  -  durable save to session PR (core MVP loop complete)
 
 ---
 
@@ -187,7 +187,7 @@ description: "Task list for Hugo Matters CMS feature implementation"
 - [x] T064 [US5] Enforce site preview uses saved session branch tip only in src/HugoMatters.Infrastructure/Preview/DockerSitePreviewOrchestrator.cs
 - [x] T065 [P] [US5] Add unit tests for preview isolation boundaries in tests/HugoMatters.Core.Tests/Preview/SitePreviewOrchestratorTests.cs
 
-**Checkpoint**: User Story 5 fully functional — both preview modes working with correct saved-vs-unsaved semantics
+**Checkpoint**: User Story 5 fully functional  -  both preview modes working with correct saved-vs-unsaved semantics
 
 ---
 
@@ -203,7 +203,7 @@ description: "Task list for Hugo Matters CMS feature implementation"
 - [x] T067 [US6] Add spell-check language selector component in src/HugoMatters.Web/Components/Content/SpellCheckLanguageSelector.razor
 - [x] T068 [US6] Persist selected spell-check language in editor UI state in src/HugoMatters.Web/Components/Pages/Content/ContentEditor.razor
 
-**Checkpoint**: User Story 6 fully functional — multi-language spell checking in editor
+**Checkpoint**: User Story 6 fully functional  -  multi-language spell checking in editor
 
 ---
 
@@ -224,7 +224,7 @@ description: "Task list for Hugo Matters CMS feature implementation"
 - [x] T075 [P] [US7] Add unit tests for publish guards (no changes, unsaved edits, merge failure) in tests/HugoMatters.Core.Tests/Sessions/PublishServiceTests.cs
 - [x] T076 [P] [US7] Add unit tests for discard confirmation flow in tests/HugoMatters.Core.Tests/Sessions/DiscardServiceTests.cs
 
-**Checkpoint**: User Story 7 fully functional — editorial loop complete
+**Checkpoint**: User Story 7 fully functional  -  editorial loop complete
 
 ---
 
@@ -241,7 +241,7 @@ description: "Task list for Hugo Matters CMS feature implementation"
 - [x] T079 [US8] Build minimal Profile site config editor in src/HugoMatters.Web/Components/Pages/Config/SiteConfigEditor.razor
 - [x] T080 [P] [US8] Add unit tests for site config allowlist validation in tests/HugoMatters.Core.Tests/Content/SiteConfigServiceTests.cs
 
-**Checkpoint**: User Story 8 fully functional — minimal Profile config editable in session
+**Checkpoint**: User Story 8 fully functional  -  minimal Profile config editable in session
 
 ---
 
@@ -257,7 +257,7 @@ description: "Task list for Hugo Matters CMS feature implementation"
 - [x] T082 [US9] Audit and refactor core session/content/preview flows to remove Profile-specific hard-coding in src/HugoMatters.Core/
 - [x] T083 [US9] Add registry unit test proving a second stub pack registers without core changes in tests/HugoMatters.Core.Tests/ThemePacks/ThemePackRegistryTests.cs
 
-**Checkpoint**: User Story 9 complete — theme pack architecture validated for future packs
+**Checkpoint**: User Story 9 complete  -  theme pack architecture validated for future packs
 
 ---
 
@@ -277,8 +277,8 @@ description: "Task list for Hugo Matters CMS feature implementation"
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — can start immediately
-- **Foundational (Phase 2)**: Depends on Setup completion — BLOCKS all user stories
+- **Setup (Phase 1)**: No dependencies  -  can start immediately
+- **Foundational (Phase 2)**: Depends on Setup completion  -  BLOCKS all user stories
 - **User Stories (Phase 3–11)**: All depend on Foundational phase completion
   - P1 stories (US1–US4) should complete sequentially for MVP: Connect → Session → Content → Save
   - P2 stories (US5–US7) depend on a working save loop (US4) but are independently testable once save exists
@@ -287,12 +287,12 @@ description: "Task list for Hugo Matters CMS feature implementation"
 
 ### User Story Dependencies
 
-- **User Story 1 (P1)**: Can start after Foundational — no dependencies on other stories
+- **User Story 1 (P1)**: Can start after Foundational  -  no dependencies on other stories
 - **User Story 2 (P1)**: Depends on US1 (connected site required)
 - **User Story 3 (P1)**: Depends on US2 (active session required)
 - **User Story 4 (P1)**: Depends on US3 (content buffer to save)
 - **User Story 5 (P2)**: Depends on US4 (site preview requires saved session content)
-- **User Story 6 (P2)**: Depends on US3 editor surfaces — can parallel with US5 after US4
+- **User Story 6 (P2)**: Depends on US3 editor surfaces  -  can parallel with US5 after US4
 - **User Story 7 (P2)**: Depends on US4 (publish/discard operate on saved session state)
 - **User Story 8 (P3)**: Depends on US3/US4 (session buffer + save)
 - **User Story 9 (P3)**: Best after US3/US5/US7 to validate pack isolation across implemented flows
@@ -347,7 +347,7 @@ Task: "Add unit tests for discard confirmation in tests/HugoMatters.Core.Tests/S
 ### MVP First (User Stories 1–4)
 
 1. Complete Phase 1: Setup
-2. Complete Phase 2: Foundational (CRITICAL — blocks all stories)
+2. Complete Phase 2: Foundational (CRITICAL  -  blocks all stories)
 3. Complete Phase 3: User Story 1 (Connect)
 4. Complete Phase 4: User Story 2 (Session)
 5. Complete Phase 5: User Story 3 (Content editing)
@@ -374,8 +374,8 @@ Task: "Add unit tests for discard confirmation in tests/HugoMatters.Core.Tests/S
 With multiple developers after Foundational:
 
 - Developer A: US1 → US2 (connection + session spine)
-- Developer B: US3 → US4 (content + save) — starts once US2 API exists
-- Developer C: US5 + US6 (preview + spell check) — starts once US4 exists
+- Developer B: US3 → US4 (content + save)  -  starts once US2 API exists
+- Developer C: US5 + US6 (preview + spell check)  -  starts once US4 exists
 - Developer D: US7 → US8 → US9 (publish loop + config + pack audit)
 
 ---
@@ -385,7 +385,7 @@ With multiple developers after Foundational:
 - [P] tasks = different files, no dependencies on incomplete tasks in the same batch
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable at its checkpoint
-- Git remains source of truth — no content bodies in SQLite
+- Git remains source of truth  -  no content bodies in SQLite
 - Do not test Aspire AppHost modelling (per plan.md)
 - Use xUnit v3 + NSubstitute + built-in Assert only; no Moq/FluentAssertions
 - Commit after each task or logical group

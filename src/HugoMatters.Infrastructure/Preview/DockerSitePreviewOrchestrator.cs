@@ -175,7 +175,7 @@ public sealed class DockerSitePreviewOrchestrator : ISitePreviewOrchestrator
                     preview =>
                     {
                         // Readiness probes use loopback (API and Hugo share the Linux/WSL host).
-                        // The URL shown to the browser must be reachable from outside that host —
+                        // The URL shown to the browser must be reachable from outside that host  - 
                         // on WSL2, Windows localhost often cannot reach rootless Podman publishes.
                         preview.BaseUrl = $"http://{ResolveBrowserPreviewHost()}:{hostPort}";
                     }).ConfigureAwait(false))
@@ -383,7 +383,7 @@ public sealed class DockerSitePreviewOrchestrator : ISitePreviewOrchestrator
                     .ConfigureAwait(false);
             }
 
-            // Running — confirm the container is still up.
+            // Running  -  confirm the container is still up.
             var runtime = await ResolveContainerRuntimeAsync(cancellationToken).ConfigureAwait(false);
             var containerName = $"hugo-matter-preview-{sessionId:N}";
             var running = await IsContainerRunningAsync(runtime, containerName, cancellationToken)
@@ -995,7 +995,7 @@ public sealed class DockerSitePreviewOrchestrator : ISitePreviewOrchestrator
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or IOException)
         {
-            // Missing binary (e.g. docker not installed) throws on Start — treat as unavailable
+            // Missing binary (e.g. docker not installed) throws on Start  -  treat as unavailable
             // so runtime detection can fall through to podman.
             if (ignoreErrors)
             {

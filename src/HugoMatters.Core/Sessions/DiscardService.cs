@@ -104,7 +104,7 @@ public sealed class DiscardService
         {
             if (gitHubCleanupCompleted)
             {
-                // PR/branch are already gone — finishing local teardown is mandatory.
+                // PR/branch are already gone  -  finishing local teardown is mandatory.
                 try
                 {
                     await _bufferStore.ClearBufferAsync(session.Id, cancellationToken);

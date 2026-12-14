@@ -21,7 +21,7 @@
 - Q: After a successful publish (merge into main), should Hugo Matters delete the session branch? → A: After successful merge, delete the session branch (session ends cleanly)
 - Q: If the main branch has moved ahead and the session can no longer merge cleanly (conflict), what should Hugo Matters do? → A: Fail publish with a clear conflict explanation; leave session and open pull request intact for the owner to resolve
 - Q: When the spec says publishing merges into the site’s “main” branch, which branch should that be if the repository’s default branch has a different name? → A: Use the repository’s configured default branch as the publish/integration target (whatever it is named)
-- Q: In this initial product, can the owner delete existing posts or pages from within an editing session? → A: Yes — owners can delete posts/pages in the session; deletes save to the session like other edits
+- Q: In this initial product, can the owner delete existing posts or pages from within an editing session? → A: Yes  -  owners can delete posts/pages in the session; deletes save to the session like other edits
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -61,7 +61,7 @@ Once connected, the owner starts an editing session. The session appears as exac
 
 ### User Story 3 - Create, edit, and delete posts and pages with theme-aware frontmatter (Priority: P1)
 
-Within an active session, the owner creates, edits, and deletes posts and pages, including Hugo frontmatter. For the Hugo Profile theme, the product already knows the fields Profile needs and presents an appropriate editing experience—the owner does not configure that field schema inside their repository.
+Within an active session, the owner creates, edits, and deletes posts and pages, including Hugo frontmatter. For the Hugo Profile theme, the product already knows the fields Profile needs and presents an appropriate editing experience - the owner does not configure that field schema inside their repository.
 
 **Why this priority**: Creating, editing, and deleting content is the primary value of the product; theme-aware frontmatter is required for day-one Profile usefulness.
 
@@ -135,7 +135,7 @@ Publishing merges the session's pull request into the repository's default branc
 **Acceptance Scenarios**:
 
 1. **Given** an active session with changes the owner wants live, **When** they publish, **Then** the session's pull request is merged into the repository's default branch, the session branch is deleted, and the editing session is no longer active.
-2. **Given** a successful publish, **When** the repository's existing deploy/publish process runs, **Then** the live site updates through that existing process—the product does not invent a new hosting or deploy product.
+2. **Given** a successful publish, **When** the repository's existing deploy/publish process runs, **Then** the live site updates through that existing process - the product does not invent a new hosting or deploy product.
 3. **Given** an active session the owner no longer wants, **When** they cancel or discard the session, **Then** the pull request is closed without merging, the session branch is deleted, and the session ends so a new session can be started later.
 4. **Given** publish cannot complete (authorization lost, merge blocked by branch protection or required checks/reviews, merge conflict with main, or similar), **When** the owner attempts to publish, **Then** the product fails safely with a clear explanation, leaves the session and open pull request intact for the owner to resolve, and does not present a half-published or falsely successful state.
 5. **Given** an active session with no content changes relative to the repository's default branch, **When** the owner attempts to publish, **Then** publish is blocked and the product explains that there is nothing to publish.
@@ -154,7 +154,7 @@ The owner can edit the small set of site configuration needed for Hugo Profile d
 
 **Acceptance Scenarios**:
 
-1. **Given** an active session on a Profile site, **When** the owner opens site configuration editing, **Then** they see only the limited configuration needed for day-one Profile usefulness—not a full site plumbing IDE.
+1. **Given** an active session on a Profile site, **When** the owner opens site configuration editing, **Then** they see only the limited configuration needed for day-one Profile usefulness - not a full site plumbing IDE.
 2. **Given** the owner changes an allowed configuration value, **When** they save, **Then** the change persists on the session pull request like other session edits.
 
 ---
@@ -202,7 +202,7 @@ The product's connect → session → edit → preview → publish experience is
 - **FR-005**: Product MUST allow only one active editing session per connected site at a time.
 - **FR-006**: Product MUST NOT invent a parallel content store that can diverge from the Git repository as the system of record.
 - **FR-007**: Within a session, owners MUST be able to create, edit, and delete posts and pages, including Hugo frontmatter; deletions MUST persist to the session pull request when saved, like other edits.
-- **FR-008**: For Hugo Profile, theme-specific frontmatter fields, defaults, and editing presentation MUST come from a versioned theme pack inside the product—not from schemas the owner maintains in their repository for the CMS.
+- **FR-008**: For Hugo Profile, theme-specific frontmatter fields, defaults, and editing presentation MUST come from a versioned theme pack inside the product - not from schemas the owner maintains in their repository for the CMS.
 - **FR-009**: Theme packs MUST be isolatable so additional themes can be added later without redesigning the core connect → session → edit → preview → publish flow.
 - **FR-010**: Owner repositories MUST remain ordinary Hugo content repositories (no requirement that owners install CMS-specific schema as the source of theme knowledge).
 - **FR-011**: Product MUST provide an in-editor content preview while editing; shortcodes MAY omit rendering in that pane.
@@ -219,7 +219,7 @@ The product's connect → session → edit → preview → publish experience is
 - **FR-022**: Product MUST refuse or safely block scope outside this specification: multi-user collaboration, multiple concurrent sessions/pull requests, full visual shortcode editing, menus/media libraries/data files/deep Hugo advanced features beyond posts/pages plus minimal Profile-related configuration, and non-GitHub repository hosts.
 - **FR-023**: Product MUST block publish when the session has no content changes relative to the repository's default branch and MUST explain that there is nothing to publish.
 - **FR-024**: When discard is requested with unsaved local edits, the product MUST warn that those edits will be lost and MUST require explicit confirmation before closing the pull request and deleting the session branch.
-- **FR-025**: When publish cannot merge because the default branch is protected or otherwise blocked (including required reviews or checks), or because the session cannot merge cleanly due to conflicts with the default branch, the product MUST fail safely with a clear explanation and MUST leave the editing session and open pull request intact for the owner to resolve—MUST NOT report publish success and MUST NOT provide an in-product conflict-resolution editor in this initial product.
+- **FR-025**: When publish cannot merge because the default branch is protected or otherwise blocked (including required reviews or checks), or because the session cannot merge cleanly due to conflicts with the default branch, the product MUST fail safely with a clear explanation and MUST leave the editing session and open pull request intact for the owner to resolve - MUST NOT report publish success and MUST NOT provide an in-product conflict-resolution editor in this initial product.
 - **FR-026**: When publish is requested with unsaved local edits, the product MUST block publish until those edits are saved or reverted and MUST explain why.
 - **FR-027**: The publish/integration target MUST be the repository's configured default branch, regardless of whether that branch is named `main`.
 
@@ -240,7 +240,7 @@ The product's connect → session → edit → preview → publish experience is
 ### Measurable Outcomes
 
 - **SC-001**: A qualifying owner can connect a Hugo Profile–based GitHub repository and reach a ready-to-edit state in under 10 minutes on first use (excluding time spent creating accounts on external platforms they already use).
-- **SC-002**: From a connected site, an owner can start a session, create or edit at least one post with Profile frontmatter, save, and confirm the session pull request reflects those changes without hand-editing repository files—completable in under 15 minutes for a simple post.
+- **SC-002**: From a connected site, an owner can start a session, create or edit at least one post with Profile frontmatter, save, and confirm the session pull request reflects those changes without hand-editing repository files - completable in under 15 minutes for a simple post.
 - **SC-003**: 100% of successful saves result in durable session history on the session pull request; no successful save relies on a parallel content store as source of truth.
 - **SC-004**: Owners can open in-editor preview for the current document and, separately, a real Hugo site preview of saved session content before publishing; site preview reflects saved session content for reviewed pages and omits unsaved local edits.
 - **SC-005**: Spell checking flags misspellings during editing for more than one supported language in the day-one experience.

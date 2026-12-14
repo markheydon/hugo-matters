@@ -10,7 +10,7 @@ This is an explicit plan/setup contract for day-one GitHub App credentials. PATs
 1. GitHub → **Settings** → **Developer settings** → **GitHub Apps** → **New GitHub App**.
 2. Suggested name: `Hugo Matters (local)` (or personal variant).
 3. **Homepage URL**: local Web URL once known (Aspire dashboard / localhost).
-4. **Callback URL**: Web OAuth callback — `https://localhost:<web-port>/auth/callback` (must match `GitHubAuth:HostedSignInCallbackBaseUri` + default callback path).
+4. **Callback URL**: Web OAuth callback  -  `https://localhost:<web-port>/auth/callback` (must match `GitHubAuth:HostedSignInCallbackBaseUri` + default callback path).
 5. **Webhook**: disable for v1 local loop, or leave inactive (user-driven refresh is enough).
 6. **User identification**: enable (email optional).
 7. **Permissions** (Repository):

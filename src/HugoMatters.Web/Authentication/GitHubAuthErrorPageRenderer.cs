@@ -16,7 +16,7 @@ internal static class GitHubAuthErrorPageRenderer
 <head>
   <meta charset=""utf-8"" />
   <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"" />
-  <title>{title} — Hugo Matters</title>
+  <title>{title}  -  Hugo Matters</title>
   <style>
     body {{ font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }}
     main {{ max-width: 32rem; margin: 4rem auto; padding: 2rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.75rem; }}

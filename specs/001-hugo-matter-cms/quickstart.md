@@ -39,13 +39,13 @@ Open the Web external endpoint from the Aspire dashboard.
 
 ### 1) Sign in and connect (P1)
 
-1. Open the Web app — **Expect** welcome page with **Sign in with GitHub** (not the CMS shell).
+1. Open the Web app  -  **Expect** welcome page with **Sign in with GitHub** (not the CMS shell).
 2. Complete GitHub sign-in; install the App on your account if prompted.
 3. Enter repository owner/name and **Connect repository**.
 4. **Expect**: Site shows as connected; default branch name displayed (need not be `main`).
 5. Deny/cancel sign-in path: **Expect** no CMS chrome and site not connected.
 
-Contracts: `POST /api/connection`, `GET /api/connection` — [api-openapi.yaml](./contracts/api-openapi.yaml).
+Contracts: `POST /api/connection`, `GET /api/connection`  -  [api-openapi.yaml](./contracts/api-openapi.yaml).
 
 ### 2) Start session (P1)
 
